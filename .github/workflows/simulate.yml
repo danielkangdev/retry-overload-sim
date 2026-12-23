@@ -1,0 +1,25 @@
+name: simulate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m unittest -v
+      - name: Keep the committed results for comparison
+        run: cp results.json committed.json
+      - name: Run every experiment
+        run: nproc && time python experiments.py
+      - run: python summary.py
+      - name: Compare with the committed results
+        run: python compare.py committed.json results.json
