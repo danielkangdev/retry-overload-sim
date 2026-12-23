@@ -2,7 +2,7 @@
 
 Standard library only. The model:
 
-* One FIFO queue feeding WORKERS workers. Service times are exponential.
+* One queue feeding WORKERS workers, first in first out unless lifo is set. Service times are exponential.
   Normal capacity is CAPACITY requests/s.
 * A trigger cuts capacity to TRIGGER_FACTOR for `trigger` seconds, then
   capacity goes back to normal. Everything after that is self-inflicted.
@@ -27,8 +27,10 @@ class Config:
     load: float = 0.6            # fresh requests as a fraction of capacity (open loop)
     attempts: int = 3            # total attempts per request, including the first
     base: float = 0.0            # first backoff in s, doubles each time; 0 = retry at once
-    jitter: bool = True          # full jitter: uniform(0, backoff)
-    budget: float | None = None  # retries allowed per fresh request, e.g. 0.1
+    jitter: str = "full"         # full: 0 to backoff; equal: half to all of it; none: exactly it
+    budget: float | None = None  # retries earned per request, e.g. 0.1
+    budget_from: str = "fresh"   # what earns them: every "fresh" request or only a "success"
+    lifo: bool = False           # serve the newest waiting request first
     queue_limit: int | None = None   # reject when this many are waiting
     drop_after: float | None = None  # skip work that has waited longer than this
     trigger: float = 10.0        # s
@@ -74,7 +76,7 @@ def run(cfg):
     def start_work(t):
         nonlocal busy
         while busy < WORKERS and queue:
-            a = queue.popleft()
+            a = queue.pop() if cfg.lifo else queue.popleft()
             if cfg.drop_after is not None and t - a.sent > cfg.drop_after:
                 fail(a, t)      # the server says no, so the client hears at once
                 continue
@@ -82,8 +84,15 @@ def run(cfg):
             busy += 1
             push(t + rng.expovariate(1 / mean) / (TRIGGER_FACTOR if slow else 1), "finish", a)
 
+    def earn():
+        nonlocal tokens
+        if cfg.budget is not None:
+            tokens = min(token_cap, tokens + cfg.budget)
+
     def finished(req, t, ok):
         count("ok" if ok else "failed", t)
+        if ok and cfg.budget_from == "success":
+            earn()
         if cfg.clients:
             push(t + rng.expovariate(1 / cfg.think), "fresh")
 
@@ -102,7 +111,8 @@ def run(cfg):
             finished(req, t, False)
             return
         delay = cfg.base * 2 ** (req.tries - 1)
-        push(t + (rng.uniform(0, delay) if cfg.jitter else delay), "send", req)
+        low = {"full": 0, "equal": delay / 2, "none": delay}[cfg.jitter]
+        push(t + (rng.uniform(low, delay) if low < delay else delay), "send", req)
 
     def send(req, t):
         req.tries += 1
@@ -130,8 +140,8 @@ def run(cfg):
             break
         if kind == "fresh":
             count("fresh", t)
-            if cfg.budget is not None:
-                tokens = min(token_cap, tokens + cfg.budget)
+            if cfg.budget_from == "fresh":
+                earn()
             if not cfg.clients:
                 push(t + rng.expovariate(cfg.load * CAPACITY), "fresh")
             send(Request(t), t)

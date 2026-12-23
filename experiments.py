@@ -16,11 +16,16 @@ def measure(job):
     group, label, kw = job
     cfg = Config(**kw)
     out = run(cfg)
+    end = int(20 + cfg.trigger)
     ok, failed = tail(out, "ok"), tail(out, "failed")
     # Recovered means it got healthy after the trigger and was still healthy at the end.
     healthy_at_end = ok > 0 and ok >= 0.95 * (ok + failed)
     r = {"group": group, "label": label, "config": kw,
          "recovery": recovery_time(out, cfg) if healthy_at_end else None,
+         # Healthy for a while after the trigger, but not at the end.
+         "relapsed": recovery_time(out, cfg) is not None and not healthy_at_end,
+         # Attempts sent per fresh request while the service was slow.
+         "amplification": sum(out["sent"][20:end]) / max(1, sum(out["fresh"][20:end])),
          "fresh": tail(out, "fresh"), "sent": tail(out, "sent"),
          "ok": tail(out, "ok"), "queue_end": out["queue"][-1],
          "ok_total": sum(out["ok"]), "fresh_total": sum(out["fresh"])}
@@ -39,7 +44,7 @@ def jobs():
     B = dict(load=0.6, trigger=10.0)
     add("timeline", "no retries", **B, attempts=1)
     add("timeline", "retry at once", **B)
-    add("timeline", "backoff 0.1s, no jitter", **B, base=0.1, jitter=False)
+    add("timeline", "backoff 0.1s, no jitter", **B, base=0.1, jitter="none")
     add("timeline", "backoff 0.1s + jitter", **B, base=0.1)
     add("timeline", "backoff 1s + jitter", **B, base=1.0)
     add("timeline", "backoff 0.1s + jitter + 10% budget", **B, base=0.1, budget=0.1)
@@ -78,6 +83,20 @@ def jobs():
         for base in (0.1, 1.0, 5.0):
             add("uncapped", f"uncapped {trig}s/{base}", load=0.6, trigger=float(trig), base=base,
                 attempts=1000, horizon=300.0)
+
+    # 7. Does the kind of jitter matter once the backoff is long?
+    for kind in ("full", "equal", "none"):
+        for base in (0.1, 20, 40, 60, 80, 120, 160):
+            add("jitter", f"{kind}/{base}", load=0.6, trigger=10.0, base=float(base), jitter=kind, horizon=700.0)
+
+    # 8. Newest first instead of oldest first.
+    for load in (0.6, 0.8, 0.95):
+        add("lifo", f"lifo load {load}", load=load, trigger=10.0, base=0.1, lifo=True, horizon=400.0)
+
+    # 9. A retry budget earned by every request, or only by successful ones, in a long slowdown.
+    for source in ("fresh", "success"):
+        add("budget", f"earned by {source}", load=0.6, trigger=60.0, base=0.1, budget=0.1, budget_from=source,
+            horizon=400.0)
     return todo
 
 

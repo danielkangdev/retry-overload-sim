@@ -15,12 +15,11 @@ def load(path):
 
 def main(old_path, new_path):
     old, new = load(old_path), load(new_path)
-    if old.keys() != new.keys():
-        print("the two files hold different experiments")
-        return 1
-    same = sum(old[k] == new[k] for k in old)
-    flipped = [k for k in old if (old[k]["recovery"] is None) != (new[k]["recovery"] is None)]
-    print(f"{len(old)} runs, {same} identical, {len(flipped)} with a different outcome")
+    shared = [k for k in old if k in new]
+    print(f"{len(new) - len(shared)} new runs, {len(old) - len(shared)} no longer present")
+    same = sum(all(new[k].get(f) == v for f, v in old[k].items()) for k in shared)
+    flipped = [k for k in shared if (old[k]["recovery"] is None) != (new[k]["recovery"] is None)]
+    print(f"{len(shared)} shared runs, {same} identical, {len(flipped)} with a different outcome")
     for k in flipped:
         print("  different outcome:", k)
     return 1 if flipped else 0

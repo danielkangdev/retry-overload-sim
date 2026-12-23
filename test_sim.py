@@ -28,6 +28,18 @@ class SimTest(unittest.TestCase):
         b = run(Config(**bad, base=0.1, budget=0.1))
         self.assertLessEqual(sum(b["sent"]), 1.1 * sum(b["fresh"]) + 100)
 
+    def test_budget_earned_by_success_stops_retries_when_nothing_succeeds(self):
+        bad = dict(load=0.6, trigger=60.0, horizon=80.0, base=0.1, budget=0.1)
+        fresh, success = run(Config(**bad)), run(Config(**bad, budget_from="success"))
+        extra = lambda o: sum(o["sent"][30:80]) - sum(o["fresh"][30:80])
+        self.assertGreater(extra(fresh), 2000)
+        self.assertLess(extra(success), 700)
+
+    def test_newest_first_recovers_where_oldest_first_does_not(self):
+        c = dict(load=0.6, base=0.1, trigger=10.0, horizon=90.0)
+        self.assertIsNone(recovery_time(run(Config(**c)), Config(**c)))
+        self.assertIsNotNone(recovery_time(run(Config(**c, lifo=True)), Config(**c)))
+
     def test_same_seed_same_result(self):
         c = Config(trigger=2.0, horizon=40.0)
         self.assertEqual(run(c), run(c))
