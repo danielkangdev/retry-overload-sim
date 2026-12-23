@@ -1,83 +1,112 @@
 == timeline
-no retries                                 recovered 5/5 in 11-12s      last 30s: sent    594-608/s ok   593-608/s fresh 594-608 queue 0-0
-retry at once                              recovered 0/5                last 30s: sent  1792-1811/s ok       0-0/s fresh 597-603 queue 110269-110569
-backoff 0.1s, no jitter                    recovered 0/5                last 30s: sent  1790-1823/s ok       0-0/s fresh 598-608 queue 109489-110894
-backoff 0.1s + jitter                      recovered 0/5                last 30s: sent  1759-1823/s ok       0-0/s fresh 587-606 queue 108658-110684
-backoff 1s + jitter                        recovered 0/5                last 30s: sent  1784-1814/s ok       0-0/s fresh 595-605 queue 107776-110389
-backoff 0.1s + jitter + 10% budget         recovered 5/5 in 14-16s      last 30s: sent    595-607/s ok   595-607/s fresh 595-607 queue 0-0
-backoff 0.1s + jitter, drop after 1s       recovered 0/5                last 30s: sent  1651-1692/s ok   121-133/s fresh 596-606 queue 1593-1676
-backoff 0.1s + jitter, drop after 0.5s     recovered 5/5 in 1-1s        last 30s: sent    593-606/s ok   593-607/s fresh 593-606 queue 0-0
-backoff 0.1s + jitter, queue limit 200     recovered 5/5 in 1-1s        last 30s: sent    593-607/s ok   593-607/s fresh 593-607 queue 0-1
+no retries                                 recovered 5/5 in 11-12s      last 30s: sent    594-608/s ok   593-608/s fresh 594-608 queue 0-0 relapsed 0/5 sent per request while slow 1.00-1.00
+retry at once                              recovered 0/5                last 30s: sent  1791-1822/s ok       0-0/s fresh 598-608 queue 109722-111156 relapsed 0/5 sent per request while slow 2.65-2.67
+backoff 0.1s, no jitter                    recovered 0/5                last 30s: sent  1790-1823/s ok       0-0/s fresh 598-608 queue 109489-110894 relapsed 0/5 sent per request while slow 2.61-2.63
+backoff 0.1s + jitter                      recovered 0/5                last 30s: sent  1759-1823/s ok       0-0/s fresh 587-606 queue 108658-110684 relapsed 0/5 sent per request while slow 2.62-2.65
+backoff 1s + jitter                        recovered 0/5                last 30s: sent  1784-1814/s ok       0-0/s fresh 595-605 queue 107776-110389 relapsed 0/5 sent per request while slow 2.44-2.47
+backoff 0.1s + jitter + 10% budget         recovered 5/5 in 14-16s      last 30s: sent    595-607/s ok   595-607/s fresh 595-607 queue 0-0 relapsed 0/5 sent per request while slow 1.10-1.11
+backoff 0.1s + jitter, drop after 1s       recovered 0/5                last 30s: sent  1651-1692/s ok   121-133/s fresh 596-606 queue 1593-1676 relapsed 0/5 sent per request while slow 2.62-2.65
+backoff 0.1s + jitter, drop after 0.5s     recovered 5/5 in 1-1s        last 30s: sent    593-606/s ok   593-607/s fresh 593-606 queue 0-0 relapsed 0/5 sent per request while slow 2.63-2.65
+backoff 0.1s + jitter, queue limit 200     recovered 5/5 in 1-1s        last 30s: sent    593-607/s ok   593-607/s fresh 593-607 queue 0-1 relapsed 0/5 sent per request while slow 2.92-2.93
 == open
-open/0.0                                   recovered 0/5                last 30s: sent  2360-2413/s ok       0-0/s fresh 788-806 queue 394471-398590
-open/0.1                                   recovered 0/5                last 30s: sent  2387-2419/s ok       0-0/s fresh 799-807 queue 396251-397690
-open/0.5                                   recovered 0/5                last 30s: sent  2375-2426/s ok       0-0/s fresh 792-808 queue 393649-397704
-open/1.0                                   recovered 0/5                last 30s: sent  2374-2420/s ok       0-0/s fresh 791-806 queue 394014-395787
-open/5.0                                   recovered 0/5                last 30s: sent  2376-2419/s ok       0-0/s fresh 795-806 queue 386548-389013
+open/0.0                                   recovered 0/5                last 30s: sent  2373-2404/s ok       0-0/s fresh 791-802 queue 396233-398385 relapsed 0/5 sent per request while slow 2.67-2.68
+open/0.1                                   recovered 0/5                last 30s: sent  2387-2419/s ok       0-0/s fresh 799-807 queue 396251-397690 relapsed 0/5 sent per request while slow 2.64-2.66
+open/0.5                                   recovered 0/5                last 30s: sent  2375-2426/s ok       0-0/s fresh 792-808 queue 393649-397704 relapsed 0/5 sent per request while slow 2.57-2.59
+open/1.0                                   recovered 0/5                last 30s: sent  2374-2420/s ok       0-0/s fresh 791-806 queue 394014-395787 relapsed 0/5 sent per request while slow 2.47-2.48
+open/5.0                                   recovered 0/5                last 30s: sent  2376-2419/s ok       0-0/s fresh 795-806 queue 386548-389013 relapsed 0/5 sent per request while slow 1.79-1.80
 == closed
-closed/0.0                                 recovered 0/5                last 30s: sent  1080-1096/s ok       0-0/s fresh 360-365 queue 33292-34713
-closed/0.1                                 recovered 0/5                last 30s: sent  1054-1065/s ok       0-0/s fresh 351-355 queue 25371-26364
-closed/0.5                                 recovered 5/5 in 176-197s    last 30s: sent    788-804/s ok   788-805/s fresh 788-804 queue 0-0
-closed/1.0                                 recovered 5/5 in 44-48s      last 30s: sent    794-809/s ok   794-809/s fresh 794-809 queue 0-0
-closed/5.0                                 recovered 5/5 in 6-7s        last 30s: sent    796-812/s ok   796-811/s fresh 796-812 queue 0-4
+closed/0.0                                 recovered 0/5                last 30s: sent  1089-1093/s ok       0-0/s fresh 363-365 queue 33809-34846 relapsed 0/5 sent per request while slow 2.65-2.68
+closed/0.1                                 recovered 0/5                last 30s: sent  1054-1065/s ok       0-0/s fresh 351-355 queue 25371-26364 relapsed 0/5 sent per request while slow 2.65-2.67
+closed/0.5                                 recovered 5/5 in 176-197s    last 30s: sent    788-804/s ok   788-805/s fresh 788-804 queue 0-0 relapsed 0/5 sent per request while slow 2.59-2.61
+closed/1.0                                 recovered 5/5 in 44-48s      last 30s: sent    794-809/s ok   794-809/s fresh 794-809 queue 0-0 relapsed 0/5 sent per request while slow 2.48-2.52
+closed/5.0                                 recovered 5/5 in 6-7s        last 30s: sent    796-812/s ok   796-811/s fresh 796-812 queue 0-4 relapsed 0/5 sent per request while slow 2.07-2.10
 == drop
-drop after 0.25s                           recovered 5/5 in 1-1s        last 30s: sent    593-608/s ok   593-608/s fresh 593-608 queue 0-0
-drop after 0.5s                            recovered 5/5 in 1-1s        last 30s: sent    593-606/s ok   593-607/s fresh 593-606 queue 0-0
-drop after 0.75s                           recovered 5/5 in 1-1s        last 30s: sent    592-606/s ok   592-606/s fresh 592-606 queue 0-0
-drop after 0.9s                            recovered 5/5 in 1-2s        last 30s: sent    593-607/s ok   593-607/s fresh 593-607 queue 0-7
-drop after 0.95s                           recovered 5/5 in 2-2s        last 30s: sent    593-606/s ok   593-606/s fresh 593-606 queue 0-1
-drop after 1.0s                            recovered 0/5                last 30s: sent  1651-1692/s ok   121-133/s fresh 596-606 queue 1593-1676
+drop after 0.25s                           recovered 5/5 in 1-1s        last 30s: sent    593-608/s ok   593-608/s fresh 593-608 queue 0-0 relapsed 0/5 sent per request while slow 2.70-2.72
+drop after 0.5s                            recovered 5/5 in 1-1s        last 30s: sent    593-606/s ok   593-607/s fresh 593-606 queue 0-0 relapsed 0/5 sent per request while slow 2.63-2.65
+drop after 0.75s                           recovered 5/5 in 1-1s        last 30s: sent    592-606/s ok   592-606/s fresh 592-606 queue 0-0 relapsed 0/5 sent per request while slow 2.54-2.57
+drop after 0.9s                            recovered 5/5 in 1-2s        last 30s: sent    593-607/s ok   593-607/s fresh 593-607 queue 0-7 relapsed 0/5 sent per request while slow 2.53-2.57
+drop after 0.95s                           recovered 5/5 in 2-2s        last 30s: sent    593-606/s ok   593-606/s fresh 593-606 queue 0-1 relapsed 0/5 sent per request while slow 2.58-2.60
+drop after 1.0s                            recovered 0/5                last 30s: sent  1651-1692/s ok   121-133/s fresh 596-606 queue 1593-1676 relapsed 0/5 sent per request while slow 2.62-2.65
 == limit
-queue limit 50                             recovered 5/5 in 1-1s        last 30s: sent    592-606/s ok   592-605/s fresh 592-606 queue 0-3
-queue limit 200                            recovered 5/5 in 1-1s        last 30s: sent    593-607/s ok   593-607/s fresh 593-607 queue 0-1
-queue limit 500                            recovered 5/5 in 1-1s        last 30s: sent    594-606/s ok   593-606/s fresh 594-606 queue 0-0
-queue limit 750                            recovered 5/5 in 1-1s        last 30s: sent    595-605/s ok   595-605/s fresh 595-605 queue 0-6
-queue limit 900                            recovered 5/5 in 1-1s        last 30s: sent    595-606/s ok   595-606/s fresh 595-606 queue 0-0
-queue limit 1000                           recovered 5/5 in 1-2s        last 30s: sent    595-606/s ok   595-606/s fresh 595-606 queue 0-0
-queue limit 1200                           recovered 2/5 in 2-2s        last 30s: sent   600-1811/s ok     0-606/s fresh 600-606 queue 0-1200
+queue limit 50                             recovered 5/5 in 1-1s        last 30s: sent    592-606/s ok   592-605/s fresh 592-606 queue 0-3 relapsed 0/5 sent per request while slow 2.78-2.79
+queue limit 200                            recovered 5/5 in 1-1s        last 30s: sent    593-607/s ok   593-607/s fresh 593-607 queue 0-1 relapsed 0/5 sent per request while slow 2.92-2.93
+queue limit 500                            recovered 5/5 in 1-1s        last 30s: sent    594-606/s ok   593-606/s fresh 594-606 queue 0-0 relapsed 0/5 sent per request while slow 2.91-2.93
+queue limit 750                            recovered 5/5 in 1-1s        last 30s: sent    595-605/s ok   595-605/s fresh 595-605 queue 0-6 relapsed 0/5 sent per request while slow 2.91-2.93
+queue limit 900                            recovered 5/5 in 1-1s        last 30s: sent    595-606/s ok   595-606/s fresh 595-606 queue 0-0 relapsed 0/5 sent per request while slow 2.91-2.93
+queue limit 1000                           recovered 5/5 in 1-2s        last 30s: sent    595-606/s ok   595-606/s fresh 595-606 queue 0-0 relapsed 0/5 sent per request while slow 2.92-2.93
+queue limit 1200                           recovered 2/5 in 2-2s        last 30s: sent   600-1811/s ok     0-606/s fresh 600-606 queue 0-1200 relapsed 0/5 sent per request while slow 2.91-2.93
 == edge
-2 attempts @0.7                            recovered 5/5 in 16-17s      last 30s: sent    348-355/s ok   348-354/s fresh 348-355 queue 0-0
-3 attempts @0.7                            recovered 5/5 in 14-17s      last 30s: sent    232-235/s ok   232-235/s fresh 232-235 queue 0-0
-4 attempts @0.7                            recovered 5/5 in 12-13s      last 30s: sent    172-179/s ok   172-179/s fresh 172-179 queue 0-0
-1 attempts @0.7                            recovered 5/5 in 17-19s      last 30s: sent    697-706/s ok   697-706/s fresh 697-706 queue 0-0
-10% budget @0.7                            recovered 5/5 in 18-19s      last 30s: sent    631-646/s ok   631-647/s fresh 631-646 queue 0-0
-2 attempts @0.8                            recovered 5/5 in 27-29s      last 30s: sent    399-406/s ok   399-406/s fresh 399-406 queue 0-0
-3 attempts @0.8                            recovered 5/5 in 23-26s      last 30s: sent    260-270/s ok   260-270/s fresh 260-270 queue 0-0
-4 attempts @0.8                            recovered 5/5 in 21-26s      last 30s: sent    194-203/s ok   194-203/s fresh 194-203 queue 0-0
-1 attempts @0.8                            recovered 5/5 in 30-33s      last 30s: sent    797-807/s ok   797-806/s fresh 797-807 queue 0-7
-10% budget @0.8                            recovered 5/5 in 30-33s      last 30s: sent    721-734/s ok   721-734/s fresh 721-734 queue 0-9
-2 attempts @0.9                            recovered 5/5 in 58-66s      last 30s: sent    444-452/s ok   444-452/s fresh 444-452 queue 0-0
-3 attempts @0.9                            recovered 5/5 in 48-63s      last 30s: sent    299-302/s ok   299-302/s fresh 299-302 queue 0-0
-4 attempts @0.9                            recovered 5/5 in 46-55s      last 30s: sent    222-227/s ok   222-227/s fresh 222-227 queue 0-0
-1 attempts @0.9                            recovered 5/5 in 67-75s      last 30s: sent    890-904/s ok   890-904/s fresh 890-904 queue 0-30
-10% budget @0.9                            recovered 5/5 in 67-76s      last 30s: sent    816-826/s ok   816-826/s fresh 816-826 queue 0-10
-2 attempts @0.95                           recovered 5/5 in 137-161s    last 30s: sent    471-477/s ok   471-477/s fresh 471-477 queue 0-0
-3 attempts @0.95                           recovered 5/5 in 101-138s    last 30s: sent    313-319/s ok   313-319/s fresh 313-319 queue 0-0
-4 attempts @0.95                           recovered 5/5 in 95-123s     last 30s: sent    235-240/s ok   235-240/s fresh 235-240 queue 0-0
-1 attempts @0.95                           recovered 5/5 in 143-162s    last 30s: sent    942-961/s ok   943-961/s fresh 942-961 queue 4-49
-10% budget @0.95                           recovered 5/5 in 144-162s    last 30s: sent    855-876/s ok   855-876/s fresh 855-876 queue 0-13
-2 attempts @1.05                           recovered 0/5                last 30s: sent  1040-1059/s ok       0-0/s fresh 520-530 queue 25963-28837
-3 attempts @1.05                           recovered 0/5                last 30s: sent  1044-1063/s ok       0-0/s fresh 348-354 queue 25786-28858
-4 attempts @1.05                           recovered 0/5                last 30s: sent  1036-1070/s ok       0-0/s fresh 260-267 queue 24952-26725
-2 attempts @1.1                            recovered 0/5                last 30s: sent  1091-1107/s ok       0-0/s fresh 546-553 queue 44944-47075
-3 attempts @1.1                            recovered 0/5                last 30s: sent  1084-1115/s ok       0-0/s fresh 362-372 queue 44865-47457
-4 attempts @1.1                            recovered 0/5                last 30s: sent  1087-1129/s ok       0-0/s fresh 271-281 queue 42352-47317
-2 attempts @1.2                            recovered 0/5                last 30s: sent  1189-1212/s ok       0-0/s fresh 595-605 queue 82768-84335
-3 attempts @1.2                            recovered 0/5                last 30s: sent  1180-1215/s ok       0-0/s fresh 393-406 queue 80764-84303
-4 attempts @1.2                            recovered 0/5                last 30s: sent  1193-1213/s ok       0-0/s fresh 298-303 queue 81014-83627
+2 attempts @0.7                            recovered 5/5 in 16-17s      last 30s: sent    348-355/s ok   348-354/s fresh 348-355 queue 0-0 relapsed 0/5 sent per request while slow 1.85-1.86
+3 attempts @0.7                            recovered 5/5 in 14-17s      last 30s: sent    232-235/s ok   232-235/s fresh 232-235 queue 0-0 relapsed 0/5 sent per request while slow 2.52-2.57
+4 attempts @0.7                            recovered 5/5 in 12-13s      last 30s: sent    172-179/s ok   172-179/s fresh 172-179 queue 0-0 relapsed 0/5 sent per request while slow 2.90-3.02
+1 attempts @0.7                            recovered 5/5 in 17-19s      last 30s: sent    697-706/s ok   697-706/s fresh 697-706 queue 0-0 relapsed 0/5 sent per request while slow 1.00-1.00
+10% budget @0.7                            recovered 5/5 in 18-19s      last 30s: sent    631-646/s ok   631-647/s fresh 631-646 queue 0-0 relapsed 0/5 sent per request while slow 1.10-1.10
+2 attempts @0.8                            recovered 5/5 in 27-29s      last 30s: sent    399-406/s ok   399-406/s fresh 399-406 queue 0-0 relapsed 0/5 sent per request while slow 1.86-1.87
+3 attempts @0.8                            recovered 5/5 in 23-26s      last 30s: sent    260-270/s ok   260-270/s fresh 260-270 queue 0-0 relapsed 0/5 sent per request while slow 2.55-2.58
+4 attempts @0.8                            recovered 5/5 in 21-26s      last 30s: sent    194-203/s ok   194-203/s fresh 194-203 queue 0-0 relapsed 0/5 sent per request while slow 2.99-3.08
+1 attempts @0.8                            recovered 5/5 in 30-33s      last 30s: sent    797-807/s ok   797-806/s fresh 797-807 queue 0-7 relapsed 0/5 sent per request while slow 1.00-1.00
+10% budget @0.8                            recovered 5/5 in 30-33s      last 30s: sent    721-734/s ok   721-734/s fresh 721-734 queue 0-9 relapsed 0/5 sent per request while slow 1.10-1.10
+2 attempts @0.9                            recovered 5/5 in 58-66s      last 30s: sent    444-452/s ok   444-452/s fresh 444-452 queue 0-0 relapsed 0/5 sent per request while slow 1.86-1.88
+3 attempts @0.9                            recovered 5/5 in 48-63s      last 30s: sent    299-302/s ok   299-302/s fresh 299-302 queue 0-0 relapsed 0/5 sent per request while slow 2.55-2.59
+4 attempts @0.9                            recovered 5/5 in 46-55s      last 30s: sent    222-227/s ok   222-227/s fresh 222-227 queue 0-0 relapsed 0/5 sent per request while slow 3.07-3.16
+1 attempts @0.9                            recovered 5/5 in 67-75s      last 30s: sent    890-904/s ok   890-904/s fresh 890-904 queue 0-30 relapsed 0/5 sent per request while slow 1.00-1.00
+10% budget @0.9                            recovered 5/5 in 67-76s      last 30s: sent    816-826/s ok   816-826/s fresh 816-826 queue 0-10 relapsed 0/5 sent per request while slow 1.10-1.10
+2 attempts @0.95                           recovered 5/5 in 137-161s    last 30s: sent    471-477/s ok   471-477/s fresh 471-477 queue 0-0 relapsed 0/5 sent per request while slow 1.86-1.88
+3 attempts @0.95                           recovered 5/5 in 101-138s    last 30s: sent    313-319/s ok   313-319/s fresh 313-319 queue 0-0 relapsed 0/5 sent per request while slow 2.58-2.61
+4 attempts @0.95                           recovered 5/5 in 95-123s     last 30s: sent    235-240/s ok   235-240/s fresh 235-240 queue 0-0 relapsed 0/5 sent per request while slow 3.10-3.18
+1 attempts @0.95                           recovered 5/5 in 143-162s    last 30s: sent    942-961/s ok   943-961/s fresh 942-961 queue 4-49 relapsed 0/5 sent per request while slow 1.00-1.00
+10% budget @0.95                           recovered 5/5 in 144-162s    last 30s: sent    855-876/s ok   855-876/s fresh 855-876 queue 0-13 relapsed 0/5 sent per request while slow 1.10-1.10
+2 attempts @1.05                           recovered 0/5                last 30s: sent  1040-1059/s ok       0-0/s fresh 520-530 queue 25963-28837 relapsed 0/5 sent per request while slow 1.87-1.88
+3 attempts @1.05                           recovered 0/5                last 30s: sent  1044-1063/s ok       0-0/s fresh 348-354 queue 25786-28858 relapsed 0/5 sent per request while slow 2.60-2.61
+4 attempts @1.05                           recovered 0/5                last 30s: sent  1036-1070/s ok       0-0/s fresh 260-267 queue 24952-26725 relapsed 0/5 sent per request while slow 3.07-3.20
+2 attempts @1.1                            recovered 0/5                last 30s: sent  1091-1107/s ok       0-0/s fresh 546-553 queue 44944-47075 relapsed 0/5 sent per request while slow 1.87-1.88
+3 attempts @1.1                            recovered 0/5                last 30s: sent  1084-1115/s ok       0-0/s fresh 362-372 queue 44865-47457 relapsed 0/5 sent per request while slow 2.58-2.63
+4 attempts @1.1                            recovered 0/5                last 30s: sent  1087-1129/s ok       0-0/s fresh 271-281 queue 42352-47317 relapsed 0/5 sent per request while slow 3.14-3.20
+2 attempts @1.2                            recovered 0/5                last 30s: sent  1189-1212/s ok       0-0/s fresh 595-605 queue 82768-84335 relapsed 0/5 sent per request while slow 1.86-1.88
+3 attempts @1.2                            recovered 0/5                last 30s: sent  1180-1215/s ok       0-0/s fresh 393-406 queue 80764-84303 relapsed 0/5 sent per request while slow 2.59-2.64
+4 attempts @1.2                            recovered 0/5                last 30s: sent  1193-1213/s ok       0-0/s fresh 298-303 queue 81014-83627 relapsed 0/5 sent per request while slow 3.16-3.22
 == uncapped
-uncapped 1s/0.1                            recovered 5/5 in 0-0s        last 30s: sent    597-607/s ok   597-607/s fresh 597-607 queue 0-5
-uncapped 1s/1.0                            recovered 5/5 in 0-0s        last 30s: sent    597-607/s ok   597-607/s fresh 597-607 queue 0-5
-uncapped 1s/5.0                            recovered 5/5 in 0-0s        last 30s: sent    598-607/s ok   598-607/s fresh 598-607 queue 0-0
-uncapped 2s/0.1                            recovered 0/5                last 30s: sent  7716-7794/s ok       0-0/s fresh 597-606 queue 1610085-1622062
-uncapped 2s/1.0                            recovered 0/5                last 30s: sent  5721-5750/s ok       0-0/s fresh 597-603 queue 1082385-1085427
-uncapped 2s/5.0                            recovered 5/5 in 0-1s        last 30s: sent    595-605/s ok   595-605/s fresh 595-605 queue 0-0
-uncapped 5s/0.1                            recovered 0/5                last 30s: sent  7618-7782/s ok       0-0/s fresh 592-606 queue 1612777-1626940
-uncapped 5s/1.0                            recovered 0/5                last 30s: sent  5728-5774/s ok       0-0/s fresh 594-604 queue 1087474-1092080
-uncapped 5s/5.0                            recovered 0/5                last 30s: sent  4383-4425/s ok       0-0/s fresh 598-605 queue 720279-722989
-uncapped 10s/0.1                           recovered 0/5                last 30s: sent  7690-7830/s ok       0-0/s fresh 594-607 queue 1618111-1630873
-uncapped 10s/1.0                           recovered 0/5                last 30s: sent  5699-5740/s ok       0-0/s fresh 595-601 queue 1085114-1094655
-uncapped 10s/5.0                           recovered 0/5                last 30s: sent  4382-4404/s ok       0-0/s fresh 596-599 queue 719566-724713
+uncapped 1s/0.1                            recovered 5/5 in 0-0s        last 30s: sent    597-607/s ok   597-607/s fresh 597-607 queue 0-5 relapsed 0/5 sent per request while slow 1.00-1.00
+uncapped 1s/1.0                            recovered 5/5 in 0-0s        last 30s: sent    597-607/s ok   597-607/s fresh 597-607 queue 0-5 relapsed 0/5 sent per request while slow 1.00-1.00
+uncapped 1s/5.0                            recovered 5/5 in 0-0s        last 30s: sent    598-607/s ok   598-607/s fresh 598-607 queue 0-0 relapsed 0/5 sent per request while slow 1.00-1.00
+uncapped 2s/0.1                            recovered 0/5                last 30s: sent  7716-7794/s ok       0-0/s fresh 597-606 queue 1610085-1622062 relapsed 0/5 sent per request while slow 1.34-1.39
+uncapped 2s/1.0                            recovered 0/5                last 30s: sent  5721-5750/s ok       0-0/s fresh 597-603 queue 1082385-1085427 relapsed 0/5 sent per request while slow 1.15-1.17
+uncapped 2s/5.0                            recovered 5/5 in 0-1s        last 30s: sent    595-605/s ok   595-605/s fresh 595-605 queue 0-0 relapsed 0/5 sent per request while slow 1.03-1.04
+uncapped 5s/0.1                            recovered 0/5                last 30s: sent  7618-7782/s ok       0-0/s fresh 592-606 queue 1612777-1626940 relapsed 0/5 sent per request while slow 2.52-2.63
+uncapped 5s/1.0                            recovered 0/5                last 30s: sent  5728-5774/s ok       0-0/s fresh 594-604 queue 1087474-1092080 relapsed 0/5 sent per request while slow 1.89-1.93
+uncapped 5s/5.0                            recovered 0/5                last 30s: sent  4383-4425/s ok       0-0/s fresh 598-605 queue 720279-722989 relapsed 0/5 sent per request while slow 1.29-1.31
+uncapped 10s/0.1                           recovered 0/5                last 30s: sent  7690-7830/s ok       0-0/s fresh 594-607 queue 1618111-1630873 relapsed 0/5 sent per request while slow 4.12-4.24
+uncapped 10s/1.0                           recovered 0/5                last 30s: sent  5699-5740/s ok       0-0/s fresh 595-601 queue 1085114-1094655 relapsed 0/5 sent per request while slow 2.81-2.84
+uncapped 10s/5.0                           recovered 0/5                last 30s: sent  4382-4404/s ok       0-0/s fresh 596-599 queue 719566-724713 relapsed 0/5 sent per request while slow 1.77-1.80
+== jitter
+full/0.1                                   recovered 0/5                last 30s: sent  1805-1829/s ok       0-0/s fresh 602-609 queue 546839-552952 relapsed 0/5 sent per request while slow 2.62-2.65
+full/20                                    recovered 0/5                last 30s: sent  1779-1810/s ok       0-0/s fresh 595-600 queue 525694-529709 relapsed 0/5 sent per request while slow 1.20-1.21
+full/40                                    recovered 0/5                last 30s: sent  1794-1813/s ok       0-0/s fresh 597-603 queue 500934-504194 relapsed 0/5 sent per request while slow 1.09-1.10
+full/60                                    recovered 1/5 in 22-22s      last 30s: sent   600-1823/s ok     0-600/s fresh 599-605 queue 0-481632 relapsed 0/5 sent per request while slow 1.06-1.07
+full/80                                    recovered 5/5 in 16-18s      last 30s: sent    594-602/s ok   594-602/s fresh 594-602 queue 0-0 relapsed 0/5 sent per request while slow 1.05-1.05
+full/120                                   recovered 5/5 in 13-15s      last 30s: sent    592-600/s ok   592-600/s fresh 592-600 queue 0-1 relapsed 0/5 sent per request while slow 1.03-1.03
+full/160                                   recovered 5/5 in 12-13s      last 30s: sent    593-602/s ok   593-602/s fresh 593-602 queue 0-0 relapsed 0/5 sent per request while slow 1.02-1.03
+equal/0.1                                  recovered 0/5                last 30s: sent  1778-1808/s ok       0-0/s fresh 592-602 queue 547690-553009 relapsed 0/5 sent per request while slow 2.61-2.64
+equal/20                                   recovered 0/5                last 30s: sent  1793-1814/s ok       0-0/s fresh 595-604 queue 510126-516415 relapsed 0/5 sent per request while slow 1.00-1.00
+equal/40                                   recovered 5/5 in 10-12s      last 30s: sent    596-601/s ok   596-601/s fresh 596-601 queue 0-2 relapsed 0/5 sent per request while slow 1.00-1.00
+equal/60                                   recovered 5/5 in 10-12s      last 30s: sent    593-605/s ok   593-604/s fresh 593-605 queue 0-2 relapsed 0/5 sent per request while slow 1.00-1.00
+equal/80                                   recovered 5/5 in 10-12s      last 30s: sent    592-605/s ok   592-605/s fresh 592-605 queue 0-1 relapsed 0/5 sent per request while slow 1.00-1.00
+equal/120                                  recovered 5/5 in 10-12s      last 30s: sent    593-605/s ok   593-605/s fresh 593-605 queue 0-0 relapsed 0/5 sent per request while slow 1.00-1.00
+equal/160                                  recovered 5/5 in 10-12s      last 30s: sent    592-606/s ok   592-606/s fresh 592-606 queue 0-6 relapsed 0/5 sent per request while slow 1.00-1.00
+none/0.1                                   recovered 0/5                last 30s: sent  1791-1806/s ok       0-0/s fresh 597-604 queue 549766-555311 relapsed 0/5 sent per request while slow 2.61-2.63
+none/20                                    recovered 0/5                last 30s: sent  1792-1804/s ok       0-0/s fresh 597-604 queue 497992-505301 relapsed 1/5 sent per request while slow 1.00-1.00
+none/40                                    recovered 0/5                last 30s: sent  1786-1809/s ok       0-0/s fresh 595-607 queue 384432-390525 relapsed 5/5 sent per request while slow 1.00-1.00
+none/60                                    recovered 0/5                last 30s: sent  1792-1813/s ok       0-0/s fresh 595-603 queue 278380-301737 relapsed 5/5 sent per request while slow 1.00-1.00
+none/80                                    recovered 0/5                last 30s: sent  1795-1805/s ok       0-0/s fresh 598-608 queue 162109-179939 relapsed 5/5 sent per request while slow 1.00-1.00
+none/120                                   recovered 0/5                last 30s: sent  1190-1215/s ok       0-0/s fresh 590-609 queue 27031-30257 relapsed 5/5 sent per request while slow 1.00-1.00
+none/160                                   recovered 0/5                last 30s: sent  1451-1495/s ok   136-174/s fresh 591-602 queue 14794-15685 relapsed 5/5 sent per request while slow 1.00-1.00
+== lifo
+lifo load 0.6                              recovered 5/5 in 2-3s        last 30s: sent    594-607/s ok   594-607/s fresh 594-607 queue 0-0 relapsed 0/5 sent per request while slow 2.50-2.51
+lifo load 0.8                              recovered 5/5 in 4-4s        last 30s: sent    792-806/s ok   791-806/s fresh 792-806 queue 0-6 relapsed 0/5 sent per request while slow 2.54-2.56
+lifo load 0.95                             recovered 5/5 in 5-8s        last 30s: sent    942-960/s ok   939-951/s fresh 940-952 queue 12629-17536 relapsed 0/5 sent per request while slow 2.57-2.58
+== budget
+earned by fresh                            recovered 5/5 in 95-99s      last 30s: sent    592-606/s ok   592-605/s fresh 592-606 queue 0-0 relapsed 0/5 sent per request while slow 1.10-1.10
+earned by success                          recovered 5/5 in 72-75s      last 30s: sent    588-607/s ok   588-607/s fresh 588-607 queue 0-0 relapsed 0/5 sent per request while slow 1.00-1.00
 == delay (rows trigger s, cols base s; seeds recovered / max recovery s)
     1 0.1:5/0  1:5/0  5:5/0  10:5/0  20:5/0  40:5/0  80:5/0  160:5/0
     2 0.1:0/-  1:0/-  5:5/1  10:5/1  20:5/1  40:5/1  80:5/1  160:5/1

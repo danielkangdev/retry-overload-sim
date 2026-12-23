@@ -1,6 +1,8 @@
-"""Draw the two article figures as SVG from results.json. Standard library only."""
+"""Draw the article figures as SVG from results.json. Standard library only."""
 import json
 from pathlib import Path
+
+from sim import Config, run
 
 HERE = Path(__file__).parent
 BLUE, INK, MUTED, GRID, BG = "#257de0", "#191919", "#666666", "#e7e7e7", "#ffffff"
@@ -60,7 +62,7 @@ def delay():
             cell.setdefault(r["label"], []).append(r["recovery"])
     left, y0, cw, ch = 150, 112, 84, 44
     p = [text(24, 26, "Does a longer backoff rescue the service?", 17, weight=600),
-         text(24, 47, "3 attempts, 600 new requests/s. Blue cells recovered in all 5 runs, with the slowest recovery time. Others never did.",
+         text(24, 47, "3 attempts, full jitter, 600 new requests/s. Blue cells recovered in all 5 runs, with the slowest recovery time. Others never did.",
               13, MUTED),
          text(left, 82, "First backoff (upper limit, before jitter)", 12, MUTED)]
     for j, b in enumerate(bases):
@@ -81,5 +83,29 @@ def delay():
     save("fig-backoff-length.svg", 850, 350, "Recovery by slowdown length and first backoff", p)
 
 
+def relapse():
+    panels = (("none", "No jitter: exactly 80 s"), ("equal", "Equal jitter: 40 to 80 s"), ("full", "Full jitter: 0 to 80 s"))
+    t0, t1, top, left, y0, pw, ph, gx = 10, 190, 1100, 52, 92, 250, 130, 34
+    p = [text(left, 26, "Requests answered in time, per second", 17, weight=600),
+         text(left, 47, "3 attempts, first backoff 80 s. Capacity falls to 100/s for 10 s (shaded). One run each.", 13, MUTED)]
+    for i, (kind, name) in enumerate(panels):
+        ok = run(Config(load=0.6, trigger=10.0, base=80.0, jitter=kind, horizon=200.0))["ok"]
+        x = left + i * (pw + gx)
+        fx = lambda t: x + (t - t0) / (t1 - t0) * pw
+        fy = lambda v: y0 + ph - v / top * ph
+        p.append(text(x, y0 - 9, name, 13, weight=600))
+        p.append(f'<rect x="{fx(20):.1f}" y="{y0}" width="{fx(30) - fx(20):.1f}" height="{ph}" fill="#f1f1f1"/>')
+        for v in (0, 500, 1000):
+            p.append(f'<line x1="{x}" x2="{x + pw}" y1="{fy(v):.1f}" y2="{fy(v):.1f}" stroke="{GRID}"/>')
+            if i == 0:
+                p.append(text(x - 8, fy(v) + 4, f"{v:,}", 12, MUTED, "end"))
+        for t in (30, 100, 180):
+            p.append(text(fx(t), y0 + ph + 17, f"{t} s" if t == 180 else t, 12, MUTED, "middle"))
+        pts = " ".join(f"{fx(s + .5):.1f},{fy(ok[s]):.1f}" for s in range(t0, t1))
+        p.append(f'<polyline points="{pts}" fill="none" stroke="{BLUE}" stroke-width="2" stroke-linejoin="round"/>')
+    save("fig-jitter.svg", 890, 250, "Requests answered in time with three kinds of jitter", p)
+
+
 timeline()
+relapse()
 delay()
